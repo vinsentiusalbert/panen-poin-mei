@@ -79,11 +79,16 @@ class RefreshV5Summary extends Command
         }
 
         DB::transaction(function () use ($startAt, $endAt, $endBound, $periodKey, $periodeLabel, $summaryTable, $hasPeriodKey, $existingAdjustments, $mitraEmails, &$total) {
+            $deleteQuery = DB::table($summaryTable);
             if ($hasPeriodKey) {
-                DB::table($summaryTable)->where('period_key', $periodKey)->delete();
-            } else {
-                DB::table($summaryTable)->delete();
+                $deleteQuery->where('period_key', $periodKey);
             }
+            if (Schema::hasColumn($summaryTable, 'source')) {
+                $deleteQuery->where(function ($q) {
+                    $q->whereNull('source')->orWhere('source', '!=', 'manual');
+                });
+            }
+            $deleteQuery->where('email_client', '!=', 'ptvidyateknologidigital1@gmail.com')->delete();
 
             $canvassers = User::where('role', 'cvsr')->get();
 
