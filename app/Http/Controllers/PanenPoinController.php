@@ -456,8 +456,19 @@ private function calculatePanenPoinData($tanggal = null, ?string $periodKey = nu
         try {
             \Log::info("=== READING FROM SUMMARY TABLE ===");
 
+            $akunTable = $this->akunPanenPoinTable();
+            $akunSubquery = DB::table($akunTable)
+                ->select(
+                    DB::raw('LOWER(TRIM(email_client)) as email_client'),
+                    DB::raw('MAX(uuid) as uuid'),
+                    DB::raw('MAX(nama_akun) as nama_akun')
+                )
+                ->groupBy(DB::raw('LOWER(TRIM(email_client))'));
+
             $baseQuery = DB::table($this->summaryPanenPoinTable() . ' as s')
-                ->join($this->akunPanenPoinTable() . ' as u', 'u.email_client', '=', 's.email_client')
+                ->leftJoinSub($akunSubquery, 'u', function ($join) {
+                    $join->on(DB::raw('LOWER(TRIM(s.email_client))'), '=', 'u.email_client');
+                })
                 ->leftJoin('mitra_sbp', 's.email_client', '=', 'mitra_sbp.email_myads')
                 ->where(function ($query) {
                     // Pengecualian peserta yang diizinkan meskipun terdaftar sebagai mitra SBP.
