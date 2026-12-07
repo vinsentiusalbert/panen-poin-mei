@@ -1,9 +1,71 @@
-@extends('layouts.app_v5')
+﻿@extends('layouts.app')
 
 @section('title', 'Laporan Redeem V5')
 
+@push('styles')
+<style>
+    /* Mobile & Tablet (< 992px): tetap ada scrollbar kanan-kiri agar kolom mudah dibaca */
+    @media (max-width: 991.98px) {
+        .redeem-wrapper {
+            width: 100%;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+        .redeem-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        table.table.table-transparent.table-redeem-responsive {
+            width: max-content;
+            min-width: 100%;
+            table-layout: auto;
+            white-space: nowrap;
+        }
+    }
+
+    /* Web / Desktop (>= 992px): muat penuh satu layar tanpa scrollbar kanan-kiri */
+    @media (min-width: 992px) {
+        .redeem-wrapper {
+            width: 96vw !important;
+            max-width: 96vw !important;
+            margin-left: calc(50% - 48vw) !important;
+            margin-right: calc(50% - 48vw) !important;
+        }
+        .redeem-wrapper .section-card,
+        .redeem-table-wrap {
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: visible !important;
+        }
+        table.table.table-transparent.table-redeem-responsive {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            table-layout: fixed !important;
+            font-size: 11.5px !important;
+        }
+        table.table.table-transparent.table-redeem-responsive th,
+        table.table.table-transparent.table-redeem-responsive td {
+            padding: 7px 4px !important;
+            vertical-align: middle !important;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
+            white-space: normal !important;
+            min-width: 0 !important;
+        }
+        table.table.table-transparent.table-redeem-responsive .badge,
+        table.table.table-transparent.table-redeem-responsive .btn {
+            white-space: normal !important;
+            font-size: 11px !important;
+            line-height: 1.2 !important;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
-<div class="container my-5">
+<div class="redeem-wrapper my-5">
     <div class="section-card mb-4">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
             <div>
@@ -17,22 +79,22 @@
     </div>
 
     <div class="section-card">
-        <div class="table-responsive">
-            <table class="table table-transparent align-middle mb-0">
+        <div class="redeem-table-wrap">
+            <table class="table table-transparent align-middle mb-0 table-redeem-responsive">
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Nama Akun</th>
-                        <th>Email</th>
-                        <th>Nomor Telp</th>
-                        <th>Alamat</th>
-                        <th>Remark</th>
-                        <th>Hadiah</th>
-                        <th>Tanggal Redeem</th>
-                        <th>Status</th>
-                        <th>Bukti Kirim</th>
-                        <th>Bukti Terima</th>
-                        <th>Aksi</th>
+                        <th style="width: 3%;">No</th>
+                        <th style="width: 7%;">Nama Akun</th>
+                        <th style="width: 14%;">Email</th>
+                        <th style="width: 9%;">Nomor Telp</th>
+                        <th style="width: 18%;">Alamat</th>
+                        <th style="width: 9%;">Remark</th>
+                        <th style="width: 10%;">Hadiah</th>
+                        <th style="width: 7%;">Tanggal Redeem</th>
+                        <th style="width: 7%;">Status</th>
+                        <th style="width: 5%;">Bukti Kirim</th>
+                        <th style="width: 5%;">Bukti Terima</th>
+                        <th style="width: 6%;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -55,7 +117,7 @@
                             </td>
                             <td>
                                 @if($row->shipping_proof_path)
-                                    <a class="btn btn-outline-light btn-sm" href="{{ asset('storage/'.$row->shipping_proof_path) }}" target="_blank">
+                                    <a class="btn btn-outline-light btn-sm py-1 px-2" href="{{ asset('storage/'.$row->shipping_proof_path) }}" target="_blank">
                                         Lihat
                                     </a>
                                 @else
@@ -64,7 +126,7 @@
                             </td>
                             <td>
                                 @if($row->proof_path)
-                                    <a class="btn btn-outline-light btn-sm" href="{{ asset('storage/'.$row->proof_path) }}" target="_blank">
+                                    <a class="btn btn-outline-light btn-sm py-1 px-2" href="{{ asset('storage/'.$row->proof_path) }}" target="_blank">
                                         Lihat
                                     </a>
                                 @else
@@ -75,7 +137,7 @@
                                 @if(!$row->shipped_at)
                                     <button
                                         type="button"
-                                        class="btn btn-contact btn-sm"
+                                        class="btn btn-contact btn-sm py-1 px-2"
                                         data-bs-toggle="modal"
                                         data-bs-target="#shipModal{{ $row->id }}"
                                     >
@@ -104,7 +166,6 @@
                 <div class="modal-content">
                     <form method="POST" action="{{ route('admin.redeems.ship', $row->id) }}" enctype="multipart/form-data">
                         @csrf
-                        <input type="hidden" name="source_version" value="{{ $row->source_version }}">
                         <div class="modal-header">
                             <h5 class="modal-title">Input Bukti Kirim</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
