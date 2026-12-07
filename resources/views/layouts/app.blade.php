@@ -64,9 +64,9 @@
 <!-- ================= NAVBAR ================= -->
 <nav class="navbar navbar-expand-lg navbar-dark" style="background:#0b3a45;">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="#">
-            <img src="{{ asset('img/assets/myads.png') }}" height="32">
-        </a>
+    <a class="navbar-brand fw-bold" href="{{ url('/') }}">
+        <img src="{{ asset('img/assets/myads.png') }}" height="32">
+    </a>
         <div class="ms-auto">
             @guest('web')
                 <button class="btn btn-outline-light fw-semibold"
