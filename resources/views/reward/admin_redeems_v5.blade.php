@@ -4,7 +4,6 @@
 
 @push('styles')
 <style>
-    /* Mobile & Tablet (< 992px): tetap ada scrollbar kanan-kiri agar kolom mudah dibaca */
     @media (max-width: 991.98px) {
         .redeem-wrapper {
             width: 100%;
@@ -16,21 +15,17 @@
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
-        table.table.table-transparent.table-redeem-responsive {
-            width: max-content;
-            min-width: 100%;
-            table-layout: auto;
-            white-space: nowrap;
+        table.table.table-transparent.table-redeem-clean {
+            min-width: 850px;
         }
     }
 
-    /* Web / Desktop (>= 992px): muat penuh satu layar tanpa scrollbar kanan-kiri */
     @media (min-width: 992px) {
         .redeem-wrapper {
-            width: 96vw !important;
-            max-width: 96vw !important;
-            margin-left: calc(50% - 48vw) !important;
-            margin-right: calc(50% - 48vw) !important;
+            width: 95vw !important;
+            max-width: 1600px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
         }
         .redeem-wrapper .section-card,
         .redeem-table-wrap {
@@ -38,28 +33,77 @@
             max-width: 100% !important;
             overflow-x: visible !important;
         }
-        table.table.table-transparent.table-redeem-responsive {
+        table.table.table-transparent.table-redeem-clean {
             width: 100% !important;
             max-width: 100% !important;
             min-width: 0 !important;
             table-layout: fixed !important;
-            font-size: 11.5px !important;
         }
-        table.table.table-transparent.table-redeem-responsive th,
-        table.table.table-transparent.table-redeem-responsive td {
-            padding: 7px 4px !important;
-            vertical-align: middle !important;
-            word-break: break-word !important;
-            overflow-wrap: anywhere !important;
-            white-space: normal !important;
-            min-width: 0 !important;
-        }
-        table.table.table-transparent.table-redeem-responsive .badge,
-        table.table.table-transparent.table-redeem-responsive .btn {
-            white-space: normal !important;
-            font-size: 11px !important;
-            line-height: 1.2 !important;
-        }
+    }
+
+    table.table.table-transparent.table-redeem-clean thead th {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.3px;
+        padding: 14px 12px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+        color: #e6f4f1 !important;
+        white-space: nowrap !important;
+    }
+    table.table.table-transparent.table-redeem-clean tbody td {
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+        padding: 16px 12px !important;
+        vertical-align: top !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+    table.table.table-transparent.table-redeem-clean tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.04) !important;
+    }
+    .redeem-account-name {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 3px;
+    }
+    .redeem-sub-info {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.78);
+        line-height: 1.45;
+    }
+    .redeem-remark-box {
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background: rgba(244, 208, 111, 0.12);
+        border-left: 3px solid #f4d06f;
+        font-size: 12.5px;
+        color: #fbe6a2;
+        line-height: 1.4;
+    }
+    .redeem-prize-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+    .redeem-proof-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 12px;
+        margin-top: 6px;
+        color: rgba(255, 255, 255, 0.75);
+    }
+    .redeem-btn-action {
+        width: 100%;
+        padding: 7px 10px !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+        border-radius: 8px !important;
     }
 </style>
 @endpush
@@ -80,77 +124,97 @@
 
     <div class="section-card">
         <div class="redeem-table-wrap">
-            <table class="table table-transparent align-middle mb-0 table-redeem-responsive">
+            <table class="table table-transparent mb-0 table-redeem-clean">
                 <thead>
                     <tr>
-                        <th style="width: 3%;">No</th>
-                        <th style="width: 7%;">Nama Akun</th>
-                        <th style="width: 14%;">Email</th>
-                        <th style="width: 9%;">Nomor Telp</th>
-                        <th style="width: 18%;">Alamat</th>
-                        <th style="width: 9%;">Remark</th>
-                        <th style="width: 10%;">Hadiah</th>
-                        <th style="width: 7%;">Tanggal Redeem</th>
-                        <th style="width: 7%;">Status</th>
-                        <th style="width: 5%;">Bukti Kirim</th>
-                        <th style="width: 5%;">Bukti Terima</th>
-                        <th style="width: 6%;">Aksi</th>
+                        <th style="width: 4%;">No</th>
+                        <th style="width: 19%;">Akun & Kontak</th>
+                        <th style="width: 30%;">Alamat & Remark</th>
+                        <th style="width: 16%;">Hadiah</th>
+                        <th style="width: 10%;">Tanggal</th>
+                        <th style="width: 12%;">Status & Bukti</th>
+                        <th style="width: 9%;" class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($redeems as $index => $row)
                         <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $row->nama_akun }}</td>
-                            <td>{{ $row->email_client }}</td>
-                            <td>{{ $row->phone }}</td>
-                            <td>{{ $row->address }}</td>
-                            <td>{{ $row->remark }}</td>
-                            <td>{{ $row->prize_name }}</td>
-                            <td>{{ \Carbon\Carbon::parse($row->created_at)->format('d M Y') }}</td>
+                            <td class="fw-semibold text-white-50">{{ $index + 1 }}</td>
+
                             <td>
-                                @if($row->shipped_at)
-                                    <span class="badge bg-success">Terkirim</span>
-                                @else
-                                    <span class="badge bg-warning text-dark">Belum Dikirim</span>
+                                <div class="redeem-account-name">{{ $row->nama_akun }}</div>
+                                <div class="redeem-sub-info">{{ $row->email_client }}</div>
+                                <div class="redeem-sub-info mt-1">Telp: {{ $row->phone ?: '-' }}</div>
+                            </td>
+
+                            <td>
+                                <div class="text-white">{{ $row->address ?: '-' }}</div>
+                                @if(!empty($row->remark))
+                                    <div class="redeem-remark-box">
+                                        <strong>Remark:</strong> {{ $row->remark }}
+                                    </div>
                                 @endif
                             </td>
+
                             <td>
-                                @if($row->shipping_proof_path)
-                                    <a class="btn btn-outline-light btn-sm py-1 px-2" href="{{ asset('storage/'.$row->shipping_proof_path) }}" target="_blank">
-                                        Lihat
-                                    </a>
-                                @else
-                                    <span class="text-muted">Belum ada</span>
-                                @endif
+                                <div class="redeem-prize-title">{{ $row->prize_name }}</div>
                             </td>
+
                             <td>
-                                @if($row->proof_path)
-                                    <a class="btn btn-outline-light btn-sm py-1 px-2" href="{{ asset('storage/'.$row->proof_path) }}" target="_blank">
-                                        Lihat
-                                    </a>
-                                @else
-                                    <span class="text-muted">Belum ada</span>
-                                @endif
+                                <div class="text-white">{{ \Carbon\Carbon::parse($row->created_at)->format('d M Y') }}</div>
+                                <div class="redeem-sub-info">{{ \Carbon\Carbon::parse($row->created_at)->format('H:i') }}</div>
                             </td>
+
                             <td>
+                                <div class="mb-2">
+                                    @if($row->shipped_at)
+                                        <span class="badge bg-success px-2 py-1">Terkirim</span>
+                                    @else
+                                        <span class="badge bg-warning text-dark px-2 py-1">Belum Dikirim</span>
+                                    @endif
+                                </div>
+
+                                <div class="redeem-proof-row">
+                                    <span>Kirim:</span>
+                                    @if($row->shipping_proof_path)
+                                        <a class="btn btn-outline-light btn-sm py-0 px-2" style="font-size: 11.5px;" href="{{ asset('storage/'.$row->shipping_proof_path) }}" target="_blank">
+                                            Lihat
+                                        </a>
+                                    @else
+                                        <span class="text-muted">Belum ada</span>
+                                    @endif
+                                </div>
+
+                                <div class="redeem-proof-row">
+                                    <span>Terima:</span>
+                                    @if($row->proof_path)
+                                        <a class="btn btn-outline-light btn-sm py-0 px-2" style="font-size: 11.5px;" href="{{ asset('storage/'.$row->proof_path) }}" target="_blank">
+                                            Lihat
+                                        </a>
+                                    @else
+                                        <span class="text-muted">Belum ada</span>
+                                    @endif
+                                </div>
+                            </td>
+
+                            <td class="text-center">
                                 @if(!$row->shipped_at)
                                     <button
                                         type="button"
-                                        class="btn btn-contact btn-sm py-1 px-2"
+                                        class="btn btn-contact redeem-btn-action"
                                         data-bs-toggle="modal"
                                         data-bs-target="#shipModal{{ $row->id }}"
                                     >
-                                        Input Bukti Kirim
+                                        Input Bukti
                                     </button>
                                 @else
-                                    <span class="text-muted">-</span>
+                                    <span class="text-muted small">Selesai</span>
                                 @endif
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="12" class="text-center text-muted">Belum ada data redeem</td>
+                            <td colspan="7" class="text-center text-muted py-4">Belum ada data redeem</td>
                         </tr>
                     @endforelse
                 </tbody>
