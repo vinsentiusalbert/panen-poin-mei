@@ -120,7 +120,25 @@
                 Download Excel
             </a>
         </div>
-    </div>
+        </div>
+
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
 
     <div class="section-card">
         <div class="redeem-table-wrap">
@@ -203,7 +221,7 @@
                                         type="button"
                                         class="btn btn-contact redeem-btn-action"
                                         data-bs-toggle="modal"
-                                        data-bs-target="#shipModal{{ $row->id }}"
+                                        data-bs-target="#shipModal{{ $row->source_version ?? 'v5' }}_{{ $row->id }}"
                                     >
                                         Input Bukti
                                     </button>
@@ -225,11 +243,12 @@
 
 @foreach($redeems as $row)
     @if(!$row->shipped_at)
-        <div class="modal fade" id="shipModal{{ $row->id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal fade" id="shipModal{{ $row->source_version ?? 'v5' }}_{{ $row->id }}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <form method="POST" action="{{ route('admin.redeems.ship', $row->id) }}" enctype="multipart/form-data">
                         @csrf
+                        <input type="hidden" name="source_version" value="{{ $row->source_version ?? 'v5' }}">
                         <div class="modal-header">
                             <h5 class="modal-title">Input Bukti Kirim</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -239,11 +258,11 @@
                                 <div class="small text-muted mb-2">
                                     {{ $row->nama_akun }} - {{ $row->prize_name }}
                                 </div>
-                                <label for="shipping_proof_{{ $row->id }}" class="form-label">Upload bukti kirim</label>
+                                <label for="shipping_proof_{{ $row->source_version ?? 'v5' }}_{{ $row->id }}" class="form-label">Upload bukti kirim</label>
                                 <input
                                     type="file"
                                     class="form-control"
-                                    id="shipping_proof_{{ $row->id }}"
+                                    id="shipping_proof_{{ $row->source_version ?? 'v5' }}_{{ $row->id }}"
                                     name="shipping_proof"
                                     accept=".jpg,.jpeg,.png,.pdf"
                                     required
@@ -262,3 +281,4 @@
     @endif
 @endforeach
 @endsection
+
